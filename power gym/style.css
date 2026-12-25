@@ -1,3 +1,14 @@
+/* COLOR SYSTEM */
+:root {
+    --dark: #111111;
+    --dark-card: #1c1c1c;
+    --orange: #ff4d00;
+    --gold: #ffb000;
+    --white: #ffffff;
+    --light-text: #cccccc;
+    --border: #393939;
+}
+
 /* GENERAL SETTINGS */
 * {
     box-sizing: border-box;
@@ -6,109 +17,190 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    background-color: #f2f2f2;
-    color: #222;
-    line-height: 1.6;
+    background-color: var(--dark);
+    color: var(--white);
+    line-height: 1.7;
 }
 
 /* HEADER */
 header {
-    background-color: #171717;
+    background: linear-gradient(135deg, #111111, #292929);
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 35px 20px;
+    border-bottom: 4px solid var(--orange);
 }
 
 header h1 {
-    color: #ff4500;
-    margin-bottom: 5px;
+    color: var(--orange);
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+header p {
+    color: var(--light-text);
+    font-size: 17px;
 }
 
 /* NAVIGATION */
 nav {
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
     margin: 0 12px;
+    padding: 10px 15px;
     font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #ff4500;
+    background-color: var(--orange);
+    color: white;
+    border-radius: 5px;
 }
 
 /* MAIN CONTENT */
 main {
-    width: 85%;
-    max-width: 1100px;
-    margin: 30px auto;
+    width: 88%;
+    max-width: 1150px;
+    margin: 40px auto;
 }
 
 section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 8px;
+    background-color: var(--dark-card);
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
+/* HEADINGS */
 h2 {
-    color: #ff4500;
+    color: var(--orange);
+    font-size: 27px;
+    border-left: 4px solid var(--orange);
+    padding-left: 12px;
+}
+
+h3 {
+    color: var(--gold);
+}
+
+/* PARAGRAPHS */
+p {
+    color: var(--light-text);
 }
 
 /* IMAGES */
 img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+}
+
+/* LISTS */
+li {
+    padding: 5px 0;
+    color: var(--light-text);
 }
 
 /* TABLES */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
+    margin: 20px 0;
+    overflow: hidden;
 }
 
 th, td {
-    border: 1px solid #ccc;
-    padding: 12px;
+    border: 1px solid var(--border);
+    padding: 14px;
     text-align: left;
 }
 
 th {
-    background-color: #171717;
+    background-color: var(--orange);
     color: white;
+}
+
+td {
+    color: var(--light-text);
+}
+
+tr:nth-child(even) {
+    background-color: #252525;
 }
 
 /* FORMS */
 fieldset {
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 25px;
+    padding: 22px;
 }
 
 legend {
+    color: var(--orange);
     font-weight: bold;
-    color: #ff4500;
+    padding: 0 10px;
+}
+
+label {
+    color: white;
+    font-weight: bold;
 }
 
 input, select {
-    padding: 9px;
-    margin-top: 5px;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: #292929;
+    color: white;
+    max-width: 100%;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--orange);
+}
+
+/* BUTTONS */
+input[type="submit"],
+input[type="reset"] {
+    background-color: var(--orange);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: var(--gold);
+    color: var(--dark);
 }
 
 /* FOOTER */
 footer {
-    background-color: #171717;
+    background-color: #080808;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 30px;
+    border-top: 3px solid var(--orange);
 }
 
 footer a {
-    color: #ff4500;
+    color: var(--gold);
+    text-decoration: none;
 }
