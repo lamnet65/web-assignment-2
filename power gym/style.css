@@ -1,206 +1,758 @@
-/* COLOR SYSTEM */
+/* ---------- 1. DESIGN SYSTEM ---------- */
+
 :root {
-    --dark: #111111;
-    --dark-card: #1c1c1c;
-    --orange: #ff4d00;
-    --gold: #ffb000;
+    --black: #080808;
+    --background: #101010;
+    --panel: #181818;
+    --panel-light: #222222;
+
+    --orange: #ff4b0b;
+    --orange-bright: #ff641c;
+    --gold: #ffb52e;
+
     --white: #ffffff;
-    --light-text: #cccccc;
-    --border: #393939;
+    --text: #d0d0d0;
+    --muted: #929292;
+
+    --border: rgba(255,255,255,0.09);
+
+    --shadow:
+        0 15px 40px rgba(0,0,0,0.45);
+
+    --glow:
+        0 0 25px rgba(255,75,11,0.22);
 }
 
-/* GENERAL SETTINGS */
+/* ---------- 2. GLOBAL RESET ---------- */
+
 * {
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    background-color: var(--dark);
-    color: var(--white);
-    line-height: 1.7;
+html {
+    scroll-behavior: smooth;
 }
 
-/* HEADER */
-header {
-    background: linear-gradient(135deg, #111111, #292929);
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255,75,11,0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 55%,
+            rgba(255,75,11,0.045),
+            transparent 30%
+        ),
+        var(--background);
+
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Selection appearance */
+
+::selection {
+    background: var(--orange);
     color: white;
+}
+
+/* ---------- 3. HEADER ---------- */
+
+header {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
     text-align: center;
-    padding: 35px 20px;
-    border-bottom: 4px solid var(--orange);
+    padding: 55px 20px 35px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #080808,
+            #202020,
+            #101010
+        );
+
+    border-bottom: 3px solid var(--orange);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* Ambient light behind the header */
+
+header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 400px;
+    height: 400px;
+
+    top: -300px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: var(--orange);
+    filter: blur(120px);
+    opacity: 0.23;
+
+    animation: headerGlow 6s ease-in-out infinite alternate;
 }
 
 header h1 {
     color: var(--orange);
-    font-size: 36px;
-    letter-spacing: 2px;
+    font-size: clamp(30px, 5vw, 48px);
+
+    letter-spacing: 4px;
+    font-weight: 900;
+
     margin: 0;
+
+    text-shadow:
+        0 0 12px rgba(255,75,11,0.3);
+
+    animation: titleReveal 1s ease both;
 }
 
 header p {
-    color: var(--light-text);
+    color: var(--text);
     font-size: 17px;
+    letter-spacing: 1px;
+
+    animation: titleReveal 1.3s ease both;
 }
 
-/* NAVIGATION */
+/* ---------- 4. NAVIGATION ---------- */
+
 nav {
-    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 28px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 12px;
-    padding: 10px 15px;
-    font-weight: bold;
+    position: relative;
+
     display: inline-block;
-    transition: 0.3s;
+    padding: 10px 18px;
+
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 6px;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--orange);
+
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
 }
 
 nav a:hover {
-    background-color: var(--orange);
-    color: white;
-    border-radius: 5px;
+    color: var(--orange-bright);
+    background: rgba(255,75,11,0.08);
+    transform: translateY(-3px);
 }
 
-/* MAIN CONTENT */
-main {
-    width: 88%;
-    max-width: 1150px;
-    margin: 40px auto;
+nav a:hover::after {
+    width: 65%;
 }
+
+/* ---------- 5. MAIN LAYOUT ---------- */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 55px auto;
+}
+
+/* ---------- 6. PREMIUM SECTIONS ---------- */
 
 section {
-    background-color: var(--dark-card);
-    padding: 30px;
-    margin-bottom: 30px;
-    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px;
+    margin-bottom: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35,35,35,0.95),
+            rgba(19,19,19,0.98)
+        );
+
     border: 1px solid var(--border);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+
+    animation: sectionReveal 0.8s ease both;
 }
 
-/* HEADINGS */
+section:hover {
+    border-color: rgba(255,75,11,0.35);
+    box-shadow:
+        var(--shadow),
+        var(--glow);
+
+    transform: translateY(-4px);
+}
+
+/* Decorative orange light */
+
+section::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--orange),
+            transparent
+        );
+
+    transition: left 0.8s ease;
+}
+
+section:hover::before {
+    left: 100%;
+}
+
+/* ---------- 7. HEADINGS ---------- */
+
 h2 {
-    color: var(--orange);
-    font-size: 27px;
-    border-left: 4px solid var(--orange);
-    padding-left: 12px;
+    position: relative;
+
+    color: var(--orange-bright);
+    font-size: clamp(23px, 3vw, 30px);
+
+    margin-top: 0;
+    margin-bottom: 22px;
+
+    padding-left: 17px;
+
+    border-left: 5px solid var(--orange);
+
+    text-shadow:
+        0 0 15px rgba(255,75,11,0.15);
 }
 
 h3 {
     color: var(--gold);
 }
 
-/* PARAGRAPHS */
 p {
-    color: var(--light-text);
+    color: var(--text);
 }
 
-/* IMAGES */
+/* ---------- 8. IMAGE INTERACTION ---------- */
+
+/* General image styling */
+
 img {
+    display: block;
+
+    width: auto;
     max-width: 100%;
     height: auto;
-    display: block;
-    margin: 20px auto;
-    border-radius: 12px;
-    border: 2px solid var(--border);
+
+    margin: 30px auto;
+
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.55),
+        0 0 20px rgba(255,75,11,0.08);
+
+    transition:
+        transform 0.65s cubic-bezier(0.2,0.8,0.2,1),
+        filter 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+
+    filter: brightness(0.88) contrast(1.08);
 }
 
-/* LISTS */
+/* Dramatic image interaction */
+
+img:hover {
+    transform: scale(1.045);
+
+    filter: brightness(1.08) contrast(1.1);
+
+    border-color: var(--orange);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.7),
+        0 0 30px rgba(255,75,11,0.28);
+}
+
+/* ---------- 9. LISTS ---------- */
+
+ul, ol {
+    padding-left: 28px;
+}
+
 li {
-    padding: 5px 0;
-    color: var(--light-text);
+    color: var(--text);
+    padding: 6px 0;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
-/* TABLES */
+li:hover {
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+li::marker {
+    color: var(--orange);
+}
+/* ---------- 10. TABLES ---------- */
+
 table {
     width: 100%;
+
     border-collapse: collapse;
-    margin: 20px 0;
+    margin: 25px 0;
+
     overflow: hidden;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.3);
 }
 
-th, td {
-    border: 1px solid var(--border);
-    padding: 14px;
-    text-align: left;
+thead {
+    background:
+        linear-gradient(
+            110deg,
+            #d93600,
+            #ff641c
+        );
 }
 
 th {
-    background-color: var(--orange);
     color: white;
+    padding: 17px 14px;
+    text-align: left;
+
+    font-weight: bold;
+    letter-spacing: 0.5px;
 }
 
 td {
-    color: var(--light-text);
+    padding: 15px 14px;
+
+    color: var(--text);
+
+    background-color: var(--panel-light);
+
+    border-bottom: 1px solid var(--border);
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
 }
 
-tr:nth-child(even) {
-    background-color: #252525;
+tbody tr:nth-child(even) td {
+    background-color: #191919;
 }
 
-/* FORMS */
+tbody tr:hover td {
+    background-color: #352219;
+    color: white;
+}
+
+/* ---------- 11. FORM DESIGN ---------- */
+
 fieldset {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 25px;
-    padding: 22px;
+    border: 1px solid rgba(255,75,11,0.3);
+    border-radius: 12px;
+
+    padding: 25px;
+    margin-bottom: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,75,11,0.035),
+            transparent
+        );
 }
 
 legend {
-    color: var(--orange);
+    color: var(--orange-bright);
+
+    font-size: 18px;
     font-weight: bold;
-    padding: 0 10px;
+
+    padding: 0 12px;
 }
 
 label {
-    color: white;
+    color: var(--white);
     font-weight: bold;
 }
 
-input, select {
-    padding: 12px;
-    margin-top: 8px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background-color: #292929;
+/* Text fields and selection controls */
+
+input:not([type="checkbox"]):not([type="submit"]):not([type="reset"]),
+select {
+    display: block;
+
+    width: 100%;
+    max-width: 480px;
+
+    padding: 14px 15px;
+    margin-top: 9px;
+
+    border: 1px solid #444;
+    border-radius: 8px;
+
+    background-color: #101010;
     color: white;
-    max-width: 100%;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
 }
 
-input:focus, select:focus {
-    outline: 2px solid var(--orange);
+/* Focus animation */
+
+input:focus,
+select:focus {
+    outline: none;
+
+    border-color: var(--orange);
+
+    background-color: #181818;
+
+    box-shadow:
+        0 0 0 3px rgba(255,75,11,0.15),
+        0 0 18px rgba(255,75,11,0.12);
 }
 
-/* BUTTONS */
+input::placeholder {
+    color: #777;
+}
+
+/* Checkbox */
+
+input[type="checkbox"] {
+    accent-color: var(--orange);
+
+    width: 18px;
+    height: 18px;
+
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* ---------- 12. BUTTON INTERACTION ---------- */
+
 input[type="submit"],
 input[type="reset"] {
-    background-color: var(--orange);
+    position: relative;
+
+    padding: 14px 25px;
+    margin: 10px 8px 5px 0;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #ff4b0b,
+            #e83c00
+        );
+
     color: white;
-    border: none;
-    padding: 13px 22px;
+
+    font-size: 15px;
     font-weight: bold;
+
     cursor: pointer;
-    transition: 0.3s;
+
+    box-shadow:
+        0 5px 15px rgba(255,75,11,0.2);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
 }
 
-input[type="submit"]:hover,
+input[type="submit"]:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(255,75,11,0.4);
+}
+
+input[type="submit"]:active,
+input[type="reset"]:active {
+    transform: scale(0.96);
+}
+
+input[type="reset"] {
+    background: #343434;
+    box-shadow: none;
+}
+
 input[type="reset"]:hover {
-    background-color: var(--gold);
-    color: var(--dark);
+    background: #555;
+    transform: translateY(-3px);
 }
 
-/* FOOTER */
+/* ---------- 13. LINKS ---------- */
+
+main a {
+    color: var(--orange-bright);
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+main a:hover {
+    color: var(--gold);
+
+    text-shadow:
+        0 0 12px rgba(255,181,46,0.3);
+}
+
+/* ---------- 14. FOOTER ---------- */
+
 footer {
-    background-color: #080808;
-    color: white;
+    position: relative;
+
     text-align: center;
-    padding: 30px;
+    padding: 40px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #080808,
+            #191919
+        );
+
     border-top: 3px solid var(--orange);
+
+    box-shadow:
+        0 -10px 30px rgba(0,0,0,0.3);
+}
+
+footer p {
+    color: var(--muted);
 }
 
 footer a {
     color: var(--gold);
     text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--orange-bright);
+}
+
+/* ---------- 15. ANIMATIONS ---------- */
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes headerGlow {
+    from {
+        opacity: 0.12;
+        transform: translateX(-50%) scale(0.9);
+    }
+
+    to {
+        opacity: 0.28;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+/* ---------- 16. RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 768px) {
+
+    main {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    header {
+        padding: 35px 15px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 9px 12px;
+    }
+
+    section {
+        padding: 24px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+
+    img {
+        margin: 20px auto;
+    }
+}
+
+/* ---------- 17. MOBILE PHONE DESIGN ---------- */
+
+@media (max-width: 480px) {
+
+    header h1 {
+        letter-spacing: 1px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        width: 100%;
+        max-width: 230px;
+        text-align: center;
+    }
+
+    main {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    section {
+        padding: 18px;
+        border-radius: 11px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 7px 5px;
+        overflow-wrap: anywhere;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    input:not([type="checkbox"]):not([type="submit"]):not([type="reset"]),
+    select {
+        max-width: 100%;
+    }
+}
+
+/* ---------- 18. ACCESSIBILITY ---------- */
+
+/* Reduce motion for users who prefer less animation */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
