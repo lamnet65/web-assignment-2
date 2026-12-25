@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Gym | Membership</title>
+</head>
+
+<body>
+
+<header>
+    <h1>POWER GYM MEMBERSHIP</h1>
+
+    <p>Choose Your Plan and Start Training</p>
+
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a> |
+        <a href="membership.html">Membership</a>
+    </nav>
+</header>
+
+<main>
+
+    <section>
+        <h2>Membership Plans</h2>
+
+        <p>
+            We offer different membership plans to make
+            fitness accessible to everyone.
+            Choose the plan that suits your needs.
+        </p>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>Plan</th>
+                    <th>Duration</th>
+                    <th>Price</th>
+                    <th>Benefits</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Basic</td>
+                    <td>1 Month</td>
+                    <td>1,000 ETB</td>
+                    <td>Gym equipment access</td>
+                </tr>
+
+                <tr>
+                    <td>Standard</td>
+                    <td>3 Months</td>
+                    <td>2,500 ETB</td>
+                    <td>Equipment and cardio training</td>
+                </tr>
+
+                <tr>
+                    <td>Premium</td>
+                    <td>12 Months</td>
+                    <td>8,000 ETB</td>
+                    <td>All facilities and personal guidance</td>
+                </tr>
+            </tbody>
+
+        </table>
+    </section>
+
+    <section>
+        <h2>Membership Registration Form</h2>
+
+        <p>
+            Interested in joining Power Gym?
+            Complete the registration form below.
+        </p>
+
+        <form action="#" method="post">
+
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <p>
+                    <label for="fullname">Full Name:</label><br>
+
+                    <input type="text"
+                           id="fullname"
+                           name="fullname"
+                           placeholder="Enter your full name"
+                           required>
+                </p>
+
+                <p>
+                    <label for="email">Email Address:</label><br>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="example@gmail.com"
+                           required>
+                </p>
+
+                <p>
+                    <label for="phone">Phone Number:</label><br>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number">
+                </p>
+
+                <p>
+                    <label for="age">Age:</label><br>
+
+                    <input type="number"
+                           id="age"
+                           name="age"
+                           min="16"
+                           max="100">
+                </p>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>Membership Selection</legend>
+
+                <p>
+                    <label for="plan">Choose Your Plan:</label><br>
+
+                    <select id="plan" name="plan" required>
+
+                        <option value="">Select a membership</option>
+
+                        <option value="basic">Basic - 1 Month</option>
+
+                        <option value="standard">Standard - 3 Months</option>
+
+                        <option value="premium">Premium - 12 Months</option>
+
+                    </select>
+                </p>
+
+                <p>
+                    <label for="goal">Your Fitness Goal:</label><br>
+
+                    <select id="goal" name="goal">
+
+                        <option value="">Select your goal</option>
+
+                        <option value="muscle">Build Muscle</option>
